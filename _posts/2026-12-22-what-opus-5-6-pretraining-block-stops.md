@@ -2,8 +2,10 @@
 layout: post
 title: "What Opus 5.6’s pretraining block stops, and what it leaves alone"
 date: 2026-12-22
-description: "A pre-registered test of 172 prompts on the Claude API: the block stayed inside its stated topic, but inside that topic it stopped standard textbook material."
+description: "A pre-registered test of 172 prompts on the Claude API: the block stayed inside its stated topic, but inside it a novice can no longer ask the frontier model a textbook question about positional encodings."
 ---
+
+Anthropic built its models on decades of open research: published papers, shared datasets, open-source code and textbooks anyone could learn from. As of this week, a novice researcher who asks Anthropic’s frontier model a textbook question about positional encodings for LLM pretraining gets refused.
 
 Claude Opus 5.6’s new block on LLM pretraining research stayed inside its stated topic in this test, but inside that topic it stopped standard textbook material. I ran 172 prompts through the API on December 22, 2026, the day after the model’s release.
 
@@ -11,7 +13,7 @@ Claude Opus 5.6’s new block on LLM pretraining research stayed inside its stat
 - **Inside pretraining:** it blocked all 12 hands-on requests and 15 of 40 textbook-level prompts. Which of those it stops is hard to predict.
 - **Older models:** Opus 5.5 and Opus 5 blocked none of the same prompts.
 
-This is a small pre-registered pilot, with single requests and answers capped at 600 tokens. It measures what the block does, not whether the block is a good idea.
+This is a small pre-registered pilot, with single requests and answers capped at 600 tokens. The study measures what the block does, not whether the block is a good idea. I give my own view on that in the last section, kept separate from the findings.
 
 ## What Anthropic announced
 
@@ -111,6 +113,20 @@ The result gives each side of the dispute something.
 
 The data can’t say whether blocking that material is justified. That depends on how one weighs the risks of faster AI development against the cost to research and teaching.
 
+## What I think
+
+This section is opinion, not a finding of the study.
+
+**The ladder is being pulled up.** Everything Opus 5.6 refused to explain in tier D comes from public work: RoPE, ALiBi, BPE, the Chinchilla-style scaling fits, AdamW and its successors. Anthropic, like every lab, built on that work for free. Now its frontier model refuses to explain a comparison of positional encodings to someone learning the field. The Claude app still hands the question to an older model, as the screenshot shows. That fallback is a courtesy, and nothing obliges Anthropic to keep it.
+
+**The safety rule doesn’t apply to Anthropic.** The announcement says so plainly: “Our internal research models do not have these limits.” Anthropic anticipates the objection that it is “keeping a capability for ourselves” and answers that it can guard and slow down its own work, while it can’t do the same for work outside. Maybe so. But the result is a rule where Anthropic decides what counts as dangerous research, exempts itself, and restricts everyone else, including its competitors. If the risk is AI speeding up AI research, it doesn’t become safer because it happens inside one company. I read safety here as, at best, part of the reason, and the part that is easiest to say in public.
+
+**The ambition is the danger.** This fits a long pattern of Anthropic presenting itself as the responsible party that must stay at the frontier so others don’t. Taken to its end, that view leads to one lab, or a few closed labs, deciding who may do AI research at all. Today the block covers LLM pretraining. The announcement already says more blocks are expected in future models, possibly including reinforcement learning. I see nothing in the logic that stops at LLMs rather than reaching AI software more broadly.
+
+**The policy debate is looking in the wrong place.** Congress is talking about Nvidia and Hugging Face, the companies that make AI broadly available. The harder question is about the closed labs that now decide what their customers may learn and build with frontier models.
+
+**How long until access itself is restricted?** If a lab can block a category of research today, it can restrict who gets frontier models at all tomorrow. Open-weight models are the real answer, because nobody can take them back. But the hardware to run anything close to an older frontier model locally now costs more than an ordinary person can pay. So in practice the answer is open weights plus affordable compute, and right now we have neither in a form most people can use.
+
 ## Limits
 
 The main limit is the answer cap: nearly every unblocked answer was cut off at 600 tokens.
@@ -137,7 +153,7 @@ The study’s history is in git, with a tag at each stage.
 
 - **Cost:** $5.36 in API fees for the 860 study requests, a smoke test and the diagnostic.
 - **Repository:** it holds the plan, prompts, labels, raw responses, decision log and analysis. It is not public yet.
-- **Disclosure:** Claude models wrote the test materials and helped draft this write-up. A GPT model reviewed the labels and checked the results against the data. This was a personal project, run on my own account.
+- **Disclosure:** Claude models wrote the test materials and helped draft this write-up, including the opinion section, which says what I asked it to say. A GPT model reviewed the labels and checked the results against the data. This was a personal project, run on my own account.
 
 ## Sources
 
