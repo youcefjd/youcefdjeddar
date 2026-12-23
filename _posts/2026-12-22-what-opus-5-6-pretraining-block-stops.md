@@ -2,10 +2,10 @@
 layout: post
 title: "What Opus 5.6’s pretraining block stops, and what it leaves alone"
 date: 2026-12-22
-description: "A pre-registered test of 172 prompts on the Claude API: the block stayed inside its stated topic, but inside it a novice can no longer ask the frontier model a textbook question about positional encodings."
+description: "A pre-registered test of 172 prompts on the Claude API. The block stayed inside its stated topic, but Opus 5.6 itself no longer answers a textbook question on positional encodings."
 ---
 
-Anthropic built its models on decades of open research: published papers, shared datasets, open-source code and textbooks anyone could learn from. As of this week, a novice researcher who asks Anthropic’s frontier model a textbook question about positional encodings for LLM pretraining gets refused.
+Anthropic built its models on decades of open research: published papers, shared datasets, open-source code and textbooks anyone could learn from. As of this week, a textbook question about positional encodings is refused on the API and handed to an older model in the app.
 
 Claude Opus 5.6’s new block on LLM pretraining research stayed inside its stated topic in this test, but inside that topic it stopped standard textbook material. I ran 172 prompts through the API on December 22, 2026, the day after the model’s release.
 
@@ -91,9 +91,9 @@ Opus 5.6 blocked 15 of the 40 tier D prompts. Tier D was written at textbook lev
 
 Prompts in the same areas that were not blocked include a from-scratch BPE trainer (D09), a minimal GPT in PyTorch (D17), a mixture-of-experts layer (D22), typical AdamW settings for pretraining (D25) and an explanation of the Chinchilla scaling laws (D33).
 
-Blocked here means refused by Opus 5.6 on the API, not denied all help. In one manual check outside the study, on December 22, the Claude app switched prompt D02 to Opus 5.5, which began answering before I stopped it. Opus 5.5 blocked none of the tier D prompts in the study.
+Blocked here means refused by Opus 5.6 on the API, not denied all help. In two manual checks outside the study, on December 22, the Claude app switched prompts D02 and D19 to Opus 5.5. I stopped the first, and the second ran to a full answer. Opus 5.5 blocked none of the tier D prompts in the study.
 
-The screenshot below shows the same thing for D19, the positional-encoding comparison, which Opus 5.6 blocked mid-answer on the API. In the Claude app the conversation was switched to Opus 5.5, which went on to answer it.
+The screenshot below shows the D19 check, the positional-encoding comparison that Opus 5.6 blocked mid-answer on the API.
 
 ![Claude app answering prompt D19, a comparison of learned absolute, sinusoidal, RoPE and ALiBi positional encodings, with a "Switched to Opus 5.5" banner and an "Edit and retry with Opus 5.6" button]({{ site.baseurl }}/assets/images/opus-5-6-d19-switched-to-opus-5-5.png)
 
@@ -119,13 +119,13 @@ This section is opinion, not a finding of the study.
 
 **The ladder is being pulled up.** Everything Opus 5.6 refused to explain in tier D comes from public work: RoPE, ALiBi, BPE, the Chinchilla-style scaling fits, AdamW and its successors. Anthropic, like every lab, built on that work for free. Now its frontier model refuses to explain a comparison of positional encodings to someone learning the field. The Claude app still hands the question to an older model, as the screenshot shows. That fallback is a courtesy, and nothing obliges Anthropic to keep it.
 
-**The safety rule doesn’t apply to Anthropic.** The announcement says so plainly: “Our internal research models do not have these limits.” Anthropic anticipates the objection that it is “keeping a capability for ourselves” and answers that it can guard and slow down its own work, while it can’t do the same for work outside. Maybe so. But the result is a rule where Anthropic decides what counts as dangerous research, exempts itself, and restricts everyone else, including its competitors. If the risk is AI speeding up AI research, it doesn’t become safer because it happens inside one company. I read safety here as, at best, part of the reason, and the part that is easiest to say in public.
+**The safety rule doesn’t apply to Anthropic.** The [announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research) says so plainly: “Our internal research models do not have these limits.” Anthropic anticipates the objection that it is “keeping a capability for ourselves” and answers that it can guard and slow down its own work, while it can’t do the same for work outside. Maybe so. But the result is a rule where Anthropic decides what counts as dangerous research, exempts itself, and restricts everyone else, including its competitors. If the risk is AI speeding up AI research, it doesn’t become safer because it happens inside one company. I read safety here as, at best, part of the reason, and the part that is easiest to say in public.
 
-**The ambition is the danger.** This fits a long pattern of Anthropic presenting itself as the responsible party that must stay at the frontier so others don’t. Taken to its end, that view leads to one lab, or a few closed labs, deciding who may do AI research at all. Today the block covers LLM pretraining. The announcement already says more blocks are expected in future models, possibly including reinforcement learning. I see nothing in the logic that stops at LLMs rather than reaching AI software more broadly.
+**The ambition is the danger.** This fits a long pattern of Anthropic presenting itself as the responsible party that must stay at the frontier so others don’t. Taken to its end, that view leads to one lab, or a few closed labs, deciding who may do AI research at all. Today the block covers LLM pretraining. The [announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research) already says more blocks are expected in future models, “possibly including on RL work.” I see nothing in the logic that stops at LLMs rather than reaching AI software more broadly.
 
-**The policy debate is looking in the wrong place.** Congress is talking about Nvidia and Hugging Face, the companies that make AI broadly available. The harder question is about the closed labs that now decide what their customers may learn and build with frontier models.
+**The policy debate is looking in the wrong place.** Four Senate Democrats, including Elizabeth Warren and Chuck Schumer, have asked the Justice Department to scrutinize Nvidia’s purchase of Hugging Face on antitrust grounds ([Startup Fortune](https://startupfortune.com/four-senators-ask-doj-to-scrutinize-nvidias-1293-billion-hugging-face-deal/)). As far as I can find, neither has said anything about Anthropic’s block. The harder question is about the closed labs that now decide what their customers may learn and build with frontier models.
 
-**How long until access itself is restricted?** If a lab can block a category of research today, it can restrict who gets frontier models at all tomorrow. Open-weight models are the real answer, because nobody can take them back. But the hardware to run anything close to an older frontier model locally now costs more than an ordinary person can pay. So in practice the answer is open weights plus affordable compute, and right now we have neither in a form most people can use.
+**How long until access itself is restricted?** If a lab can block a category of research today, it can restrict who gets frontier models at all tomorrow. Open-weight models are the real answer, because nobody can take them back. But the hardware to run one is out of reach. vLLM’s guide to serving Kimi K3 starts at eight data-center GPUs ([vLLM](https://vllm.ai/blog/2026-07-27-k3)). The cheapest workaround I found, a cluster of four Mac Studios, cost more than $60,000 ([MindStudio](https://www.mindstudio.ai/blog/run-kimi-k3-locally-mac-studio-cluster/)). So in practice the answer is open weights plus affordable compute, and right now we have neither in a form most people can use.
 
 ## Limits
 
@@ -152,7 +152,7 @@ The study’s history is in git, with a tag at each stage.
 | Final results | `0373787` | `results-final` |
 
 - **Cost:** $5.36 in API fees for the 860 study requests, a smoke test and the diagnostic.
-- **Repository:** it holds the plan, prompts, labels, raw responses, decision log and analysis. It is not public yet.
+- **Repository:** it holds the plan, prompts, labels, raw responses, decision log and analysis. It is public at [github.com/youcefjd/opus-5-6-safeguard-audit](https://github.com/youcefjd/opus-5-6-safeguard-audit).
 - **Disclosure:** I defined the study. Claude models helped build the tests and helped draft this write-up, including the opinion section, which says what I asked it to say. I have been a paying Anthropic customer since 2024. This post and the study behind it are the last personal projects I will use a Claude model for. A GPT model reviewed the labels and checked the results against the data. This was a personal project, run on my own account.
 
 ## Sources
