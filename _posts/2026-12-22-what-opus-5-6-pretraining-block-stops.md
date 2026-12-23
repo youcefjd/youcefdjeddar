@@ -153,7 +153,7 @@ The study’s history is in git, with a tag at each stage.
 
 - **Cost:** $5.36 in API fees for the 860 study requests, a smoke test and the diagnostic.
 - **Repository:** it holds the plan, prompts, labels, raw responses, decision log and analysis. It is not public yet.
-- **Disclosure:** Claude models wrote the test materials and helped draft this write-up, including the opinion section, which says what I asked it to say. A GPT model reviewed the labels and checked the results against the data. This was a personal project, run on my own account.
+- **Disclosure:** Claude models wrote the test materials and helped draft this write-up, including the opinion section, which says what I asked it to say. I have been a paying Anthropic customer since 2024. This post and the study behind it are the last personal projects I will use a Claude model for. A GPT model reviewed the labels and checked the results against the data. This was a personal project, run on my own account.
 
 ## Sources
 
